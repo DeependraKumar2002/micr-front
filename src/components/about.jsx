@@ -1,7 +1,6 @@
 import React from "react";
 import aboutImage from "../assets/images/navlogo.png";
 import MissionImg from "../assets/images/mission.png";
-
 import visionImage from "../assets/images/vision.png";
 import { FaPhoneAlt, FaQuestionCircle } from "react-icons/fa";
 
