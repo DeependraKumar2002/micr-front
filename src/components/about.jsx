@@ -1,6 +1,7 @@
 import React from "react";
 import aboutImage from "../assets/images/navlogo.png";
-import missionImage from "../assets/images/mission.png";
+import MissionImg from "../assets/images/mission.png";
+
 import visionImage from "../assets/images/vision.png";
 import { FaPhoneAlt, FaQuestionCircle } from "react-icons/fa";
 
@@ -69,7 +70,7 @@ const AboutUs = () => {
           {/* Left Image */}
           <div className="flex-1 overflow-hidden rounded-xl">
             <img
-              src={missionImage}
+              src={MissionImg }
               alt="Our Mission"
               className="w-32 sm:w-44 md:w-48 lg:w-full max-w-xs mx-auto transform transition duration-500 group-hover:scale-125"
             />
