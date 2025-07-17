@@ -69,7 +69,7 @@ const AboutUs = () => {
           {/* Left Image */}
           <div className="flex-1 overflow-hidden rounded-xl">
             <img
-               src="/images/mission.png"
+               src="/mission.png"
               alt="Our Mission"
               className="w-32 sm:w-44 md:w-48 lg:w-full max-w-xs mx-auto transform transition duration-500 group-hover:scale-125"
             />
