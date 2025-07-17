@@ -1,0 +1,6 @@
+@import "tailwindcss";
+/* Prevent horizontal scroll on entire site */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
