@@ -3,7 +3,7 @@ import Slider from "react-slick";
 import { FaQuoteLeft } from "react-icons/fa";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-
+import { Link } from "react-router-dom";
 // ✅ Imported images
 import MichaelImage from "../assets/images/test1.PNG";
 import DianeImage from "../assets/images/test2.PNG";
@@ -60,9 +60,12 @@ const Testimonials = () => {
 
 
             </p>
-            <button className="text-white text-sm font-semibold underline hover:text-blue-300">
-              Connect now →
-            </button>
+           <Link
+  to="/contact"
+  className="text-white text-sm font-semibold underline hover:text-blue-300"
+>
+  Connect now →
+</Link>
           </div>
         </div>
 
