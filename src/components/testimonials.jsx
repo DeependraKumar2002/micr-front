@@ -4,25 +4,30 @@ import { FaQuoteLeft } from "react-icons/fa";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
+// ✅ Imported images
+import MichaelImage from "../assets/images/test1.PNG";
+import DianeImage from "../assets/images/test2.PNG";
+import AllisonImage from "../assets/images/test4.PNG";
+
 const testimonialsData = [
   {
     name: "Michael",
     company: "MDS Manufacturing",
-    image: "/images/testimonial-michael.jpg",
-    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna.",
-  },
+    image: MichaelImage,
+    text: "MICR has completely transformed the way we prepare our radiology staff for advanced certifications. The structured resources and real-time support made it easy to stay on track. Highly recommend MICR for any medical institution focused on excellence."
+   },
   {
     name: "Diane",
     company: "ABC Rentals",
-    image: "/images/testimonial-diane.jpg",
-    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat.",
-  },
+    image: DianeImage,
+    text: "We’ve collaborated with many organizations, but MICR stands out for its dedication to quality learning. The webinars, case studies, and exam-focused content helped our team members boost both confidence and results."
+   },
   {
     name: "Allison",
     company: "Grand Party Rental",
-    image: "/images/testimonial-allison.jpg",
-    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod tincidunt ut.",
-  },
+    image: AllisonImage,
+    text: "As a student, finding the right platform for focused preparation can be overwhelming. MICR gave me not just the tools but the motivation to keep going. I passed my fellowship entrance thanks to their detailed modules!"
+   },
 ];
 
 const Testimonials = () => {
@@ -30,26 +35,12 @@ const Testimonials = () => {
     dots: true,
     arrows: false,
     infinite: true,
-    speed: 200,
+    speed: 300,
     slidesToShow: 1,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 800,
+    autoplaySpeed: 3000,
     pauseOnHover: true,
-    responsive: [
-      {
-        breakpoint: 1024,
-        settings: { slidesToShow: 1 },
-      },
-      {
-        breakpoint: 768,
-        settings: { slidesToShow: 1 },
-      },
-      {
-        breakpoint: 480,
-        settings: { slidesToShow: 1 },
-      },
-    ],
   };
 
   return (
@@ -65,8 +56,9 @@ const Testimonials = () => {
               Connect with other members
             </h2>
             <p className="text-sm md:text-base text-white/80 mb-6">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam
-              nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.
+             Join a vibrant network of professionals and peers. Share insights, exchange ideas, and collaborate to achieve more together. Whether you're just starting out or well-established, there's always someone to connect with and learn from.
+
+
             </p>
             <button className="text-white text-sm font-semibold underline hover:text-blue-300">
               Connect now →
@@ -78,18 +70,18 @@ const Testimonials = () => {
         <div className="md:col-span-3 w-full">
           <Slider {...settings}>
             {testimonialsData.map((testimonial, index) => (
-              <div key={index} className="px-2">
-                <div className="bg-white text-[#001428] rounded shadow overflow-hidden flex flex-col h-full">
+              <div key={index} className="px-4">
+                <div className="bg-white text-[#001428]  shadow-lg overflow-hidden flex flex-col items-center text-center p-6 md:flex-row">
                   <img
                     src={testimonial.image}
                     alt={testimonial.name}
-                    className="w-full h-48 object-cover"
+                    className="w-70 h-70 rounded-full object-cover border-4 border-blue-200 mb-4"
                   />
-                  <div className="relative p-4 pt-6">
-                    <div className="absolute -top-4 left-4 bg-blue-500 text-white p-2 rounded-full">
+                  <div className="relative w-80 ml:30 md:ml-0 flex flex-col items-center justify-center">
+                    <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-blue-500 text-white p-2 rounded-full shadow text-2xl">
                       <FaQuoteLeft />
                     </div>
-                    <p className="text-sm mb-4 mt-2">{testimonial.text}</p>
+                    <p className=" mt-8 mb-4">{testimonial.text}</p>
                     <h4 className="font-semibold text-base">{testimonial.name}</h4>
                     <p className="text-gray-500 italic text-sm">{testimonial.company}</p>
                   </div>
