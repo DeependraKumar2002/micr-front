@@ -103,14 +103,14 @@ console.log(home)
         isOnLightSection ? "text-black" : "text-cyan-400"
       }`}
     >
-      {/* Top Bar */}
-      <div className={`flex justify-between items-center px-4 py-4 ${!home &&  "bg-white/80"}`}>
-        <div
-          className="flex items-center space-x-2 cursor-pointer"
-          onClick={handleLogoClick}
-        >
-          <img src={logo} alt="Logo" className="h-10 w-auto sm:h-12" />
-          <span className="text-xl font-bold tracking-wide">MICR</span>
+     <div className={`flex justify-between items-center px-6 py-4 shadow-md ${!home ? "bg-white/80 backdrop-blur-md" : "bg-transparent"} z-[100]`}>
+  <div
+    className="flex items-center  cursor-pointer"
+    onClick={handleLogoClick}
+  >
+    {/* Logo Section */}
+    <img src={logo} alt="MICR Logo" className="h-12 w-auto sm:h-16 md:h-45 transition-all duration-300 ease-in-out -my-15 ml-10" />
+
         </div>
 
         <div className="flex items-center space-x-4">

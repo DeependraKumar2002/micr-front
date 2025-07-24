@@ -44,83 +44,16 @@ const Carousel = () => {
         { label: "BLOGS", variant: "light", href: "/blog" },
       ],
     },
-    {
-      video: video3,
-      title: "",
-      subtitle: (
-       <div className="space-y-8 text-left px-4 sm:px-6 md:px-8 lg:px-10 xl:px-16 max-w-4xl mx-auto mt-4 md:mt-8">
-        
-  {/* Step 1 */}
-  <div>
-    <h3 className="text-base sm:text-xl md:text-4xl font-semibold text-[#3fb3fb] mb-2">
-      Step 1: Foundational Sciences
-    </h3>
-    <ul className="list-disc list-inside pl-4 space-y-2">
-      <li>
-        <span className="text-white text-sm sm:text-base md:text-2xl font-light">
-          Module 1A: Radiological Anatomy
-        </span>
-      </li>
-      <li>
-        <span className="text-white text-sm sm:text-base md:text-2xl font-light">
-          Module 1B: Radiological Physics
-        </span>
-        <p className="ml-4 text-gray-200 text-xs sm:text-sm md:text-base font-light mt-1">
-          Gain a strong base in anatomical and physical principles critical for diagnostic imaging.
-        </p>
-      </li>
-    </ul>
-    
-  </div>
+  {
+  video: video3,
+  title: "MICR's Three-Step Exam Pathway",
+  subtitle: "Build a strong foundation, develop clinical reasoning, and master advanced diagnostic skills through a globally benchmarked assessment framework.",
+  buttons: [
+    { label: "CONTACT", variant: "primary", href: "/contact" },
+    { label: "GET STARTED", variant: "light", href: "/signin" },
+  ],
+}
 
-  {/* Step 2 */}
-  <div>
-    <h3 className="text-base sm:text-xl md:text-4xl font-semibold text-[#3fb3fb] mb-2">
-      Step 2: Clinical Reasoning
-    </h3>
-    <ul className="list-disc list-inside pl-4 space-y-2">
-      <li>
-        <span className="text-white text-sm sm:text-base md:text-2xl font-light ">
-          CORE: Clinically Oriented Reasoning and Evaluation
-        </span>
-        <p className="ml-4 text-gray-200 text-xs sm:text-sm md:text-base font-light mt-1">
-          Sharpen your clinical judgment with case-based problem-solving and applied knowledge.
-        </p>
-      </li>
-    </ul>
-  </div>
-
-  {/* Step 3 */}
-  <div>
-    <h3 className="text-base sm:text-xl md:text-4xl font-semibold text-[#3fb3fb] mb-2">
-      Step 3: Advanced Competency
-    </h3>
-    <ul className="list-disc list-inside pl-4 space-y-2">
-      <li>
-        <span className="text-white text-sm sm:text-base md:text-2xl font-light ">
-          3A: A1 – Essential Radiology & A2 – Long Cases
-        </span>
-      </li>
-      <li>
-        <span className="text-white text-sm sm:text-base md:text-2xl font-light">
-          3B: Viva and OSCE
-        </span>
-        <p className="ml-4 text-gray-200 text-xs sm:text-sm md:text-base font-light mt-1">
-          Demonstrate advanced understanding and decision-making skills in radiology practice through
-          structured long cases and oral assessments.
-        </p>
-      </li>
-    </ul>
-    
-  </div>
-  
-</div>
-
-      ),
-      buttons: [
-      
-      ],
-    },
   ];
 
   return (

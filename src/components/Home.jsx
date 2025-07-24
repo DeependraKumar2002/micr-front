@@ -30,7 +30,7 @@ const Home = () => {
 
       {/* Mini fixed version (50px height) appears only after scroll past hero */}
       {isFixed && (
-        <div className="fixed top-0 left-0 right-0 h-[80px] z-0 bg-white shadow-md transition-all duration-300 overflow-hidden">
+        <div className="fixed top-0 left-0 right-0 h-[80px] z-10 bg-white shadow-md transition-all duration-300 overflow-hidden">
           <HeroCarousel isMini />
         </div>
       )}

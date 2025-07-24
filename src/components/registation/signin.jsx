@@ -56,7 +56,7 @@ const Signin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4 py-0 md:px-8 lg:px-18 lg:-mt-10">
+    <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4 py-0 md:px-8 lg:px-18 mt-8">
       <motion.div
         className={`w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden transition-all duration-700 
         flex flex-col md:flex-row ${isSignUp ? "md:flex-row-reverse" : "md:flex-row"} h-[550px]`}

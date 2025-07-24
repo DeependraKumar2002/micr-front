@@ -34,7 +34,7 @@ const Testimonials = () => {
   };
 
   return (
-    <div className="bg-[#033373] py-16 text-white px-4 sm:px-8 lg:px-24 mt-20">
+    <div className="bg-[#033373] py-16 text-white px-4 sm:px-8 lg:px-24 mt-23">
       <div className="grid grid-cols-1 md:grid-cols-5 gap-10 items-center">
         {/* Left Text Section */}
         <div className="md:col-span-2">

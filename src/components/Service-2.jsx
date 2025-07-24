@@ -3,27 +3,27 @@ import React from "react";
 const features = [
   {
     icon: "🎓",
-    title: "Online anatomy, physics, rapid reporting and long cases",
+    title: "MICR Digital Practice Packs",
     description:
-      "15 Anatomy, 10 Physics, 80 Rapid Reporting and 30 Long case packets.",
+      "Anatomy, Physics, Rapid Reporting & Long Cases — All Online Access structured practice sets 15 Anatomy , 10 Physics , 80 Rapid Reporting , 30 Long Case packets All aligned with MICRs globally benchmarked assessment standards."
+
+
   },
   {
     icon: "🪙",
-    title: "Similar to RCR software",
+    title: "Real Exam Simulation",
     description:
-      "Simulates the experience of the exam giving you practice with keyboard shortcuts and other features to increase your speed in the exam.",
-  },
+      "Train like it's the real exam Practice in an environment modeled on the actual MICR interface — including keyboard shortcuts, case navigation, and timing — to improve speed and accuracy under exam conditions."},
   {
     icon: "🧠",
-    title: "Analyse performance",
+    title: "Performance Analytics",
     description:
-      "Track your performance with immediate feedback and webinar meetups to discuss difficult cases.",
-  },
+    "Understand your strengths and weaknesses Get instant feedback after each session. Track progress over time, pinpoint weak areas, and join live MICR webinars to discuss challenging cases with expert mentors."},
   {
     icon: "📜",
-    title: "Online vivas, lectures and coaching",
+    title: " Vivas, Lectures & Mentorship",
     description:
-      "Regular online vivas and meetings, recorded so you can re-watch your performance and feedback.",
+      "Stay connected with expert guidance Participate in regular online viva sessions, coaching calls, and expert-led lectures. All sessions are recorded so you can review your performance and feedback anytime.",
   },
 ];
 
