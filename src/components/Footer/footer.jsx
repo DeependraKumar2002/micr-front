@@ -137,7 +137,7 @@ const Footer = () => {
       {/* Bottom */}
       <div className="text-center text-sm text-gray-500 mt-8">
         © 2025. All rights reserved. Designed by{" "}
-        <a href="https://inspirythemes.com" className="text-blue-500 hover:underline">CIPL</a>
+        <a href="https://inspirythemes.com" className="text-blue-500 hover:underline">Deependra Kumar</a>
       </div>
     </footer>
   );

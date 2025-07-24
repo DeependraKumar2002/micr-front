@@ -1,6 +1,6 @@
 import React from "react";
-import excellenceImage from "../assets/images/commitment.png"; // Generated image
-import futureImage from "../assets/images/future.png"; // Generated image
+import excellenceImage from "../assets/images/commitment.png";
+import futureImage from "../assets/images/future.png";
 
 const features = [
   {
@@ -44,8 +44,10 @@ const features = [
 const WhyMICR = () => {
   return (
     <>
-      <section className="bg-white py-16 px-4 mt-20">
-        <div className="max-w-7xl mx-auto text-center">
+      {/* Why MICR Section with Gradient BG */}
+      <section className="relative py-16 px-4 mt-20 overflow-hidden">
+        <div className="absolute inset-0 animated-gradient-bg opacity-20 z-0" />
+        <div className="relative z-10 max-w-7xl mx-auto text-center">
           <p className="text-xs uppercase font-semibold text-gray-500 mb-2">
             Your partner in success
           </p>
@@ -58,11 +60,9 @@ const WhyMICR = () => {
             equips candidates with the tools they need to succeed at the highest
             academic level.
           </p>
-
-          
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-6 max-w-6xl mx-auto">
+        <div className="relative z-10 grid sm:grid-cols-2 gap-6 max-w-6xl mx-auto">
           {features.map((feature, index) => (
             <div
               key={index}
@@ -79,9 +79,10 @@ const WhyMICR = () => {
         </div>
       </section>
 
-      {/* Our Commitment to Excellence */}
-      <section className="bg-white py-16">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col-reverse lg:flex-row items-center gap-6 lg:gap-12">
+      {/* Commitment to Excellence Section */}
+      <section className="relative bg-white py-16 overflow-hidden">
+        <div className="absolute inset-0 animated-gradient-bg opacity-10 z-0" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 flex flex-col-reverse lg:flex-row items-center gap-6 lg:gap-12">
           <div className="flex-1 text-center lg:text-left">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#001428] mb-6">
               Our Commitment to Excellence
@@ -106,9 +107,10 @@ const WhyMICR = () => {
         </div>
       </section>
 
-      {/* Join the Future of Radiology */}
-      <section className="bg-[#f9f9f9] py-16">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col lg:flex-row items-center gap-6 lg:gap-12">
+      {/* Join the Future Section */}
+      <section className="relative bg-[#f9f9f9] py-16 overflow-hidden">
+        <div className="absolute inset-0 animated-gradient-bg opacity-10 z-0" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 flex flex-col lg:flex-row items-center gap-6 lg:gap-12">
           <div className="flex-1">
             <img
               src={futureImage}
@@ -128,7 +130,6 @@ const WhyMICR = () => {
             <p className="text-gray-700 text-base sm:text-lg mb-8 max-w-2xl mx-auto lg:mx-0">
               Be part of this ambitious initiative. Elevate your radiology journey with MICR.
             </p>
-           
           </div>
         </div>
       </section>

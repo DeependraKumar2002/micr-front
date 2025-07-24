@@ -2,12 +2,12 @@ import React from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { FaPenFancy, FaBookOpen } from 'react-icons/fa';
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
-import aboutImg from '../assets/images/about-image.png'; //
-import carousel1 from "../assets/images/carousel-1.jpg";
-import carousel2 from "../assets/images/carousel-2.jpg";
-import carousel3 from "../assets/images/carousel-3.jpg";
+
+// Import your videos
+import video1 from "/video1.mp4";
+import video2 from "/video2.mp4";
+import video3 from "/video3.mp4";
 
 const Carousel = () => {
   const sliderRef = React.useRef(null);
@@ -15,18 +15,18 @@ const Carousel = () => {
   const settings = {
     dots: true,
     infinite: true,
-    speed: 500,
+    speed: 600,
     slidesToShow: 1,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 5000,
+    autoplaySpeed: 10000,
     arrows: false,
     pauseOnHover: false,
   };
 
   const slides = [
     {
-      image: carousel2,
+      video: video1,
       title: "Welcome to the Masters In Clinical Radiology (MICR)",
       subtitle:
         "Advancing Excellence in Radiology Through Rigorous Global-Standard Assessment.",
@@ -36,7 +36,7 @@ const Carousel = () => {
       ],
     },
     {
-      image: carousel1,
+      video: video2,
       title: "Achieve Excellence in Radiology with MICR",
       subtitle: "A Globally Ambitious Academic Assessment by ICRI.",
       buttons: [
@@ -45,61 +45,81 @@ const Carousel = () => {
       ],
     },
     {
-      image: carousel3,
+      video: video3,
       title: "",
       subtitle: (
-        <div className="space-y-5 text-xs sm:text-sm md:text-base leading-relaxed">
-         
+       <div className="space-y-8 text-left px-4 sm:px-6 md:px-8 lg:px-10 xl:px-16 max-w-4xl mx-auto mt-4 md:mt-8">
+        
+  {/* Step 1 */}
+  <div>
+    <h3 className="text-base sm:text-xl md:text-4xl font-semibold text-[#3fb3fb] mb-2">
+      Step 1: Foundational Sciences
+    </h3>
+    <ul className="list-disc list-inside pl-4 space-y-2">
+      <li>
+        <span className="text-white text-sm sm:text-base md:text-2xl font-light">
+          Module 1A: Radiological Anatomy
+        </span>
+      </li>
+      <li>
+        <span className="text-white text-sm sm:text-base md:text-2xl font-light">
+          Module 1B: Radiological Physics
+        </span>
+        <p className="ml-4 text-gray-200 text-xs sm:text-sm md:text-base font-light mt-1">
+          Gain a strong base in anatomical and physical principles critical for diagnostic imaging.
+        </p>
+      </li>
+    </ul>
+    
+  </div>
 
-          <div>
-            <h3 className="font-semibold text-xl text-[#3fb3fb]">Step 1: Foundational Sciences</h3>
-            <ul className="list-disc list-inside pl-4 space-y-1">
-              <li>
-                <span className="font-semibold text-white">Module 1A: Radiological Anatomy</span>
-              </li>
-              <li>
-                <span className="font-semibold text-white">Module 1B: Radiological Physics</span>
-                <p className="ml-4 text-xs sm:text-sm ">
-                  Gain a strong base in anatomical and physical principles critical for diagnostic imaging.
-                </p>
-              </li>
-            </ul>
-          </div>
+  {/* Step 2 */}
+  <div>
+    <h3 className="text-base sm:text-xl md:text-4xl font-semibold text-[#3fb3fb] mb-2">
+      Step 2: Clinical Reasoning
+    </h3>
+    <ul className="list-disc list-inside pl-4 space-y-2">
+      <li>
+        <span className="text-white text-sm sm:text-base md:text-2xl font-light ">
+          CORE: Clinically Oriented Reasoning and Evaluation
+        </span>
+        <p className="ml-4 text-gray-200 text-xs sm:text-sm md:text-base font-light mt-1">
+          Sharpen your clinical judgment with case-based problem-solving and applied knowledge.
+        </p>
+      </li>
+    </ul>
+  </div>
 
-          <div>
-            <h3 className="font-semibold text-xl text-[#3fb3fb]">Step 2: Clinical Reasoning</h3>
-            <ul className="list-disc list-inside pl-4 space-y-1">
-              <li>
-                <span className="font-semibold white">
-                  CORE: Clinically Oriented Reasoning and Evaluation
-                </span>
-                <p className="ml-4 text-xs sm:text-sm">
-                  Sharpen your clinical judgment with case-based problem-solving and applied knowledge.
-                </p>
-              </li>
-            </ul>
-          </div>
+  {/* Step 3 */}
+  <div>
+    <h3 className="text-base sm:text-xl md:text-4xl font-semibold text-[#3fb3fb] mb-2">
+      Step 3: Advanced Competency
+    </h3>
+    <ul className="list-disc list-inside pl-4 space-y-2">
+      <li>
+        <span className="text-white text-sm sm:text-base md:text-2xl font-light ">
+          3A: A1 – Essential Radiology & A2 – Long Cases
+        </span>
+      </li>
+      <li>
+        <span className="text-white text-sm sm:text-base md:text-2xl font-light">
+          3B: Viva and OSCE
+        </span>
+        <p className="ml-4 text-gray-200 text-xs sm:text-sm md:text-base font-light mt-1">
+          Demonstrate advanced understanding and decision-making skills in radiology practice through
+          structured long cases and oral assessments.
+        </p>
+      </li>
+    </ul>
+    
+  </div>
+  
+</div>
 
-          <div>
-            <h3 className="font-semibold text-xl  text-[#3fb3fb]">Step 3: Advanced Competency</h3>
-            <ul className="list-disc list-inside pl-4 space-y-1">
-              <li>
-                <span className="font-semibold text-white">
-                  3A: A1 – Essential Radiology & A2 – Long Cases
-                </span>
-              </li>
-              <li>
-                <span className="font-semibold  text-white">3B: Viva and OSCE</span>
-                <p className="ml-4 text-xs sm:text-sm">
-                  Demonstrate advanced understanding and decision-making skills in radiology practice through
-                  structured long cases and oral assessments.
-                </p>
-              </li>
-            </ul>
-          </div>
-        </div>
       ),
-      buttons: [],
+      buttons: [
+      
+      ],
     },
   ];
 
@@ -125,21 +145,24 @@ const Carousel = () => {
         {slides.map((slide, idx) => (
           <div
             key={idx}
-            className="relative h-[500px] sm:h-[500px] md:h-[650px] lg:h-[620px] w-full overflow-hidden"
+            className="relative h-screen w-full overflow-hidden"
           >
-            <div className="absolute inset-0">
-              <img
-                src={slide.image}
-                alt={`Slide ${idx + 1}`}
-                className="w-full h-full object-cover scale-105 opacity-60"
-              />
-            </div>
+            {/* Video Background */}
+            <video
+              className="absolute inset-0 w-full h-full object-cover"
+              src={slide.video}
+              autoPlay
+              loop
+              muted
+              playsInline
+            />
 
-            <div className="absolute inset-0 bg-black/70 flex items-center">
+            {/* Dark Overlay + Text */}
+            <div className="absolute inset-0 bg-black/60 flex items-center">
               <div className="container mx-auto px-5 md:px-12 lg:px-20">
-                <div className="max-w-2xl text-left text-white space-y-4 font-serif">
+                <div className="max-w-2xl text-left text-white space-y-4">
                   {slide.title && (
-                    <h2 className="text-2xl md:text-5xl font-bold text-[#3fb3fb]">
+                    <h2 className="text-2xl md:text-8xl md:w-200 font-bold text-[#3fb3fb]">
                       {slide.title}
                     </h2>
                   )}
@@ -170,11 +193,9 @@ const Carousel = () => {
                 </div>
               </div>
             </div>
-  
           </div>
         ))}
       </Slider>
-      
     </div>
   );
 };

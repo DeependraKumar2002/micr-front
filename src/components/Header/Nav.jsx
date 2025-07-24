@@ -10,6 +10,8 @@ import logo from "../../assets/images/navlogo.png";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import UserProfile from "../UserProfile";
+import { useLocation } from "react-router-dom";
+
 
 const Navbar = () => {
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -23,6 +25,24 @@ const Navbar = () => {
   const menuRef = useRef(null);
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
+  const [home ,setHome] = useState(true)
+
+
+
+
+  const location = useLocation();
+  const isHomePage = location.pathname === "/";
+  useEffect(()=>{    
+
+      isHomePage ? (
+        setHome(true)
+      ) : (
+        setHome(false)
+      )
+
+},[isHomePage])
+console.log(home)
+
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -84,7 +104,7 @@ const Navbar = () => {
       }`}
     >
       {/* Top Bar */}
-      <div className="flex justify-between items-center px-4 py-4 ">
+      <div className={`flex justify-between items-center px-4 py-4 ${!home &&  "bg-white/80"}`}>
         <div
           className="flex items-center space-x-2 cursor-pointer"
           onClick={handleLogoClick}

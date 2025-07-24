@@ -43,64 +43,29 @@ function App() {
           <Route path="/events" element={<Events />} />
           <Route path="/signin" element={<SignIn />} />
           <Route path="/whymicr" element={<WhyMICR />} />
-
+          <Route path="/Radiologyt" element={<RadiologyTech />} />
+          <Route path="/Radiologyp" element={<RadiologyPhy />} />
+          <Route path="/micr2" element={<MICR2 />} />
+          <Route path="/essential" element={<Essential />} />
+          <Route path="/viva" element={<Viva />} />
           {/* Protected Routes - Require Authentication */}
-          <Route 
-            path="/profile" 
+          <Route
+            path="/profile"
             element={
               <ProtectedRoute>
                 <Profile />
               </ProtectedRoute>
-            } 
+            }
           />
-          <Route 
-            path="/change-password" 
+          <Route
+            path="/change-password"
             element={
               <ProtectedRoute>
                 <ChangePassword />
               </ProtectedRoute>
-            } 
+            }
           />
-          <Route 
-            path="/Radiologyt" 
-            element={
-              <ProtectedRoute>
-                <RadiologyTech />
-              </ProtectedRoute>
-            } 
-          />
-          <Route 
-            path="/Radiologyp" 
-            element={
-              <ProtectedRoute>
-                <RadiologyPhy />
-              </ProtectedRoute>
-            } 
-          />
-          <Route 
-            path="/micr2" 
-            element={
-              <ProtectedRoute>
-                <MICR2 />
-              </ProtectedRoute>
-            } 
-          />
-          <Route 
-            path="/essential" 
-            element={
-              <ProtectedRoute>
-                <Essential />
-              </ProtectedRoute>
-            } 
-          />
-          <Route 
-            path="/viva" 
-            element={
-              <ProtectedRoute>
-                <Viva />
-              </ProtectedRoute>
-            } 
-          />
+
         </Routes>
 
         <Footer />

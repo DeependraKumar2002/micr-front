@@ -1,33 +1,16 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Slider from "react-slick";
+import axios from "axios";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 const Events = () => {
+  const [exams, setExams] = useState([]);
+
   const notifications = [
     "New Mock Exams Available!",
     "FRCR 2B Registration Open Now!",
     "Join our Radiology Webinar this Sunday!",
-    "Hello,Guys"
-    
-  ];
-
-  const exams = [
-    {
-      title: "FRCR 2A Anatomy Exam",
-      date: "August 12, 2025",
-      image: "/images/exam1.jpg",
-    },
-    {
-      title: "FRCR 2B Viva",
-      date: "September 5, 2025",
-      image: "/images/exam2.jpg",
-    },
-    {
-      title: "Mock OSCE Practice Round",
-      date: "August 25, 2025",
-      image: "/images/exam3.jpg",
-    },
   ];
 
   const galleryImages = [
@@ -36,6 +19,20 @@ const Events = () => {
     "/images/gallery3.jpg",
     "/images/gallery4.jpg",
   ];
+
+  // ✅ Fetch upcoming exams from API
+  useEffect(() => {
+    const fetchExams = async () => {
+      try {
+        const response = await axios.get("https://micr-fekl.onrender.com/api/exams"); // <-- Replace with actual endpoint
+        setExams(response.data); // assuming the response is an array
+      } catch (error) {
+        console.error("Failed to fetch exams:", error);
+      }
+    };
+
+    fetchExams();
+  }, []);
 
   const notificationSettings = {
     dots: false,
@@ -53,19 +50,13 @@ const Events = () => {
     infinite: true,
     speed: 500,
     autoplay: true,
-    autoplaySpeed: 3000,
+    autoplaySpeed: 2500,
     slidesToShow: 3,
     slidesToScroll: 1,
     arrows: false,
     responsive: [
-      {
-        breakpoint: 1024,
-        settings: { slidesToShow: 2 },
-      },
-      {
-        breakpoint: 640,
-        settings: { slidesToShow: 1 },
-      },
+      { breakpoint: 1024, settings: { slidesToShow: 2 } },
+      { breakpoint: 640, settings: { slidesToShow: 1 } },
     ],
   };
 
@@ -79,14 +70,8 @@ const Events = () => {
     slidesToScroll: 1,
     arrows: false,
     responsive: [
-      {
-        breakpoint: 768,
-        settings: { slidesToShow: 2 },
-      },
-      {
-        breakpoint: 480,
-        settings: { slidesToShow: 1 },
-      },
+      { breakpoint: 768, settings: { slidesToShow: 2 } },
+      { breakpoint: 480, settings: { slidesToShow: 1 } },
     ],
   };
 
@@ -107,29 +92,37 @@ const Events = () => {
       <h2 className="text-3xl font-bold text-center mb-6 text-gray-800">
         Upcoming Exams
       </h2>
-      
-      <Slider {...examSettings}>
-        {exams.map((exam, index) => (
-          <div key={index} className="px-3">
-            <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
-              <img
-                src={exam.image}
-                alt={exam.title}
-                className="w-full h-48 object-cover"
-              />
-              <div className="p-4">
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">
-                  {exam.title}
-                </h3>
-                <p className="text-sm text-gray-500 mb-3">{exam.date}</p>
-                <button className="text-sm text-blue-600 hover:underline font-medium">
-                  Read More →
-                </button>
+
+      {exams.length > 0 ? (
+        <Slider {...examSettings}>
+          {exams.map((exam, index) => (
+            <div key={exam._id || index} className="px-3">
+              <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
+                <div className="w-full h-48 bg-gray-200 flex items-center justify-center text-gray-500 text-sm">
+                  {/* Optional static placeholder or examSubject */}
+                  {exam.examSubject || "Exam Image"}
+                </div>
+                <div className="p-4 min-h-50">
+                  <h3 className="text-lg font-semibold text-gray-800 mb-2">
+                    {exam.examName}
+                  </h3>
+                  <p className="text-sm text-gray-500 mb-2">
+                    {new Date(exam.examDate).toLocaleDateString()}
+                  </p>
+                  <p className="text-xs text-gray-600 mb-2">
+                    {exam.content}
+                  </p>
+                  <button className="text-sm text-blue-600 hover:underline font-medium">
+                    Read More →
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
-      </Slider>
+          ))}
+        </Slider>
+      ) : (
+        <p className="text-center text-gray-500">Loading exams...</p>
+      )}
 
       {/* Gallery */}
       <h2 className="text-3xl font-bold text-center mt-16 mb-6 text-gray-800">
