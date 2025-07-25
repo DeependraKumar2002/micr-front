@@ -9,7 +9,7 @@ const Events = () => {
   const [galleryImages, setGalleryImages] = useState([]);
   const [notifications, setNotifications] = useState([]);
 
-  // ✅ Fetch Exams
+  // Fetch Exams
   useEffect(() => {
     const fetchExams = async () => {
       try {
@@ -19,11 +19,10 @@ const Events = () => {
         console.error("Failed to fetch exams:", error);
       }
     };
-
     fetchExams();
   }, []);
 
-  // ✅ Fetch Gallery
+  // Fetch Gallery
   useEffect(() => {
     const fetchGallery = async () => {
       try {
@@ -33,24 +32,23 @@ const Events = () => {
         console.error("Failed to fetch gallery:", error);
       }
     };
-
     fetchGallery();
   }, []);
 
-  // ✅ Fetch Notifications
+  // Fetch Notifications
   useEffect(() => {
     const fetchNotifications = async () => {
       try {
         const res = await axios.get("https://micr-fekl.onrender.com/api/notifications");
-        setNotifications(res.data); // Expected array of { message: string }
+        setNotifications(res.data);
       } catch (error) {
         console.error("Failed to fetch notifications:", error);
       }
     };
-
     fetchNotifications();
   }, []);
 
+  // Slider settings
   const notificationSettings = {
     dots: false,
     arrows: false,
@@ -110,52 +108,49 @@ const Events = () => {
       </div>
 
       {/* ✅ Upcoming Exams */}
-      <h2 className="text-3xl font-bold text-center mb-6 text-gray-800">
-        Upcoming Exams
-      </h2>
+      <h2 className="text-3xl font-bold text-center mb-6 text-gray-800">Upcoming Exams</h2>
 
       {exams.length > 0 ? (
         <Slider {...examSettings}>
           {exams.map((exam, index) => (
             <div key={exam._id || index} className="px-3">
-              {exam.link ? (
-                <a
-                  href={exam.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block"
-                >
-                  <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition cursor-pointer">
-                    <div className="w-full h-48 bg-gray-200 flex items-center justify-center text-gray-500 text-sm">
-                      {exam.examSubject || "Exam Image"}
-                    </div>
-                    <div className="p-4 min-h-50">
-                      <h3 className="text-lg font-semibold text-gray-800 mb-2">
-                        {exam.examName}
-                      </h3>
-                      <p className="text-sm text-gray-500 mb-2">
-                        {new Date(exam.examDate).toLocaleDateString()}
-                      </p>
-                      <p className="text-xs text-gray-600">{exam.content}</p>
-                    </div>
-                  </div>
-                </a>
-              ) : (
-                <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
+              <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
+                {/* Exam Image */}
+                {exam.image ? (
+                  <img
+                    src={exam.image}
+                    alt={exam.examSubject || "Exam"}
+                    className="w-full h-48 object-cover"
+                  />
+                ) : (
                   <div className="w-full h-48 bg-gray-200 flex items-center justify-center text-gray-500 text-sm">
-                    {exam.examSubject || "Exam Image"}
+                    {exam.examSubject || "No Image"}
                   </div>
-                  <div className="p-4 min-h-50">
+                )}
+
+                {/* Exam Content */}
+                <div className="p-4 flex flex-col h-full justify-between">
+                  <div>
                     <h3 className="text-lg font-semibold text-gray-800 mb-2">
                       {exam.examName}
                     </h3>
                     <p className="text-sm text-gray-500 mb-2">
                       {new Date(exam.examDate).toLocaleDateString()}
                     </p>
-                    <p className="text-xs text-gray-600">{exam.content}</p>
+                    <p className="text-xs text-gray-600 mb-4 line-clamp-3">{exam.content}</p>
                   </div>
+
+                  {exam.link && (
+                    <a
+                      href={exam.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    className="text-sm text-blue-600 hover:underline font-medium">
+                      View More →
+                    </a>
+                  )}
                 </div>
-              )}
+              </div>
             </div>
           ))}
         </Slider>
@@ -164,9 +159,7 @@ const Events = () => {
       )}
 
       {/* ✅ Event Gallery */}
-      <h2 className="text-3xl font-bold text-center mt-16 mb-6 text-gray-800">
-        Event Gallery
-      </h2>
+      <h2 className="text-3xl font-bold text-center mt-16 mb-6 text-gray-800">Event Gallery</h2>
 
       {galleryImages.length > 0 ? (
         <Slider {...gallerySettings}>
