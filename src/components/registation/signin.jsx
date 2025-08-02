@@ -22,7 +22,16 @@ const Signin = () => {
   useEffect(() => {
     if (isAuthenticated) {
       const from = location.state?.from?.pathname || "/";
-      navigate(from, { replace: true });
+      const courseData = location.state?.courseData;
+      
+      if (from === '/payment' && courseData) {
+        navigate('/payment', { 
+          state: { courseData },
+          replace: true 
+        });
+      } else {
+        navigate(from, { replace: true });
+      }
     }
   }, [isAuthenticated, navigate, location]);
 

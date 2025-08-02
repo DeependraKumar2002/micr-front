@@ -25,53 +25,59 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-[#e8f9ff] text-gray-700 px-4 md:px-10 lg:px-16 py-6">
+    <footer className="bg-gradient-to-br from-[#0f172a] to-[#1e293b] text-white px-4 md:px-12 py-6 text-sm">
       {/* Top Section */}
-      <div className="flex flex-col md:flex-row justify-between gap-6">
+      <div className="flex flex-col md:flex-row justify-between gap-8 border-b border-white/10 pb-6">
         {/* Logo + Description */}
         <div className="md:w-1/3 space-y-2">
-          <img
-            src={Logo}
-            alt="MICR Logo"
-            className="h-14 object-contain"
-          />
-          <p className="text-xs leading-relaxed">
-            MICR is a prestigious academic qualification by the Indian College of Radiology and Imaging (ICRI). It sets global standards in Radiology education, recognizing clinical excellence.
+          <img src={Logo} alt="MICR Logo" className="h-12" />
+          <p className="text-xs text-gray-300 leading-snug">
+            MICR is a prestigious academic qualification by the Indian College
+            of Radiology and Imaging (ICRI), setting global standards in Radiology
+            education and clinical excellence.
           </p>
         </div>
 
-        {/* Navigation */}
-        <div className="text-sm">
-          <p className="font-semibold mb-1">Pages</p>
-          <ul className="space-y-1">
-            <li><Link to="/contact" className="hover:text-blue-500">Contact Us</Link></li>
-            <li><Link to="/about" className="hover:text-blue-500">About</Link></li>
-            <li><Link to="/whymicr" className="hover:text-blue-500">Why MICR</Link></li>
-            <li><Link to="/blog" className="hover:text-blue-500">Blog</Link></li>
-            <li><Link to="/testimonials" className="hover:text-blue-500">Testimonials</Link></li>
+        {/* Links */}
+        <div>
+          <p className="text-base font-semibold mb-2 text-cyan-400">Quick Links</p>
+          <ul className="space-y-1 text-xs text-gray-300">
+            {[
+              { to: "/contact", label: "Contact Us" },
+              { to: "/about", label: "About" },
+              { to: "/whymicr", label: "Why MICR" },
+              { to: "/blog", label: "Blog" },
+              { to: "/testimonials", label: "Testimonials" },
+            ].map((item, i) => (
+              <li key={i}>
+                <Link to={item.to} className="hover:text-white transition">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
-        {/* Newsletter + Social */}
+        {/* Newsletter */}
         <div className="md:w-1/3 space-y-2">
-          <p className="font-semibold text-sm">Subscribe to our Newsletter</p>
+          <p className="text-base font-semibold text-cyan-400">Stay Updated</p>
           <div className="flex">
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email"
-              className="w-full px-3 py-1.5 text-sm border border-gray-300 rounded-l-full focus:outline-none"
+              placeholder="Your email"
+              className="w-full px-3 py-1.5 rounded-l-full bg-white/10 text-xs text-white placeholder:text-gray-300 focus:outline-none"
             />
             <button
               onClick={handleSubscribe}
-              className="bg-blue-500 text-white px-4 text-sm rounded-r-full hover:bg-blue-600"
+              className="bg-cyan-500 hover:bg-cyan-600 px-4 text-xs rounded-r-full text-white transition"
             >
               Subscribe
             </button>
           </div>
-          <div className="flex gap-3 mt-2 text-lg">
-            <a href="https://x.com/MicrExam" target="_blank" rel="noopener noreferrer"><FaTwitter className="hover:text-blue-400" /></a>
+          <div className="flex gap-3 text-lg text-gray-400 mt-1">
+            <a href="https://x.com/MicrExam" target="_blank" rel="noopener noreferrer"><FaTwitter className="hover:text-cyan-400" /></a>
             <a href="https://www.instagram.com/micr.exam/" target="_blank" rel="noopener noreferrer"><FaInstagram className="hover:text-pink-500" /></a>
             <a href="https://www.youtube.com/@micrexam" target="_blank" rel="noopener noreferrer"><FaYoutube className="hover:text-red-500" /></a>
             <a href="https://www.linkedin.com/in/micrexam/" target="_blank" rel="noopener noreferrer"><FaLinkedinIn className="hover:text-blue-400" /></a>
@@ -80,32 +86,50 @@ const Footer = () => {
       </div>
 
       {/* Contact Info */}
-      <div className="bg-white mt-6 rounded-xl shadow-sm p-4 flex flex-col lg:flex-row justify-between items-center gap-4 text-sm">
-        <span className="font-medium">Need Help?</span>
-        <div className="flex flex-wrap gap-2 justify-center">
-          <div className="flex items-center bg-[#f0faff] px-3 py-1.5 rounded-full">
-            <FaPhoneAlt className="text-blue-500 mr-2" />
-            <a href="tel:+918826232045" className="hover:underline">+91 88262 32045</a>
-          </div>
-          <div className="flex items-center bg-[#f0faff] px-3 py-1.5 rounded-full">
-            <FaWhatsapp className="text-green-500 mr-2" />
-            <a href="https://wa.me/918826232045" target="_blank" rel="noopener noreferrer" className="hover:underline">+91 88262 32045</a>
-          </div>
-          <div className="flex items-center bg-[#f0faff] px-3 py-1.5 rounded-full">
-            <FaEnvelope className="text-orange-500 mr-2" />
-            <a href="mailto:micrexamreg@gmail.com" className="hover:underline">micrexamreg@gmail.com</a>
-          </div>
-          <div className="flex items-center bg-[#f0faff] px-3 py-1.5 rounded-full">
-            <FaEnvelope className="text-orange-500 mr-2" />
-            <a href="mailto:info@icri.org.in" className="hover:underline">info@icri.org.in</a>
-          </div>
-        </div>
+      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        {[
+          {
+            icon: <FaPhoneAlt className="text-blue-400" />,
+            text: "+91 88262 32045",
+            link: "tel:+918826232045",
+          },
+          {
+            icon: <FaWhatsapp className="text-green-400" />,
+            text: "+91 88262 32045",
+            link: "https://wa.me/918826232045",
+          },
+          {
+            icon: <FaEnvelope className="text-orange-400" />,
+            text: "micrexamreg@gmail.com",
+            link: "mailto:micrexamreg@gmail.com",
+          },
+          {
+            icon: <FaEnvelope className="text-orange-400" />,
+            text: "info@icri.org.in",
+            link: "mailto:info@icri.org.in",
+          },
+        ].map((item, idx) => (
+          <a
+            href={item.link}
+            key={idx}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 bg-white/10 p-3 rounded-md text-white hover:bg-white/20 transition"
+          >
+            {item.icon}
+            <span>{item.text}</span>
+          </a>
+        ))}
       </div>
 
-      {/* Copyright */}
-      <div className="text-center text-xs text-gray-500 mt-6">
-        © 2025. All rights reserved. Designed by{" "}
-        <a href="https://inspirythemes.com" className="text-blue-500 hover:underline">
+      {/* Footer Bottom */}
+      <div className="mt-6 pt-4 border-t border-white/10 text-center text-xs text-gray-400">
+        © 2025 MICR. All rights reserved. Designed by{" "}
+        <a
+          href="https://inspirythemes.com"
+          className="text-cyan-400 hover:underline"
+          target="_blank"
+        >
           CIPL
         </a>
       </div>

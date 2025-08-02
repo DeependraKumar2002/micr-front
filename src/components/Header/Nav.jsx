@@ -245,35 +245,11 @@ console.log(home)
                 </ul>
               )}
 
-              {/* Providers Dropdown */}
-              {/* <li
-                onClick={() => toggleDropdown("providers")}
-                className="cursor-pointer flex justify-between items-center"
-              >
-                <span>Course Providers</span>
-                <span>{dropdownOpen.providers ? "▲" : "▼"}</span>
-              </li>
-              {dropdownOpen.providers && (
-                <ul className="ml-4 space-y-1 text-sm">
-                  <li>
-                    <Link
-                      to="/radiology-prep"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      Radiology Prep
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      to="/frcr-training"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      FRCR Training
-                    </Link>
-                  </li>
-                </ul>
-              )} */}
-
+        <li> 
+                <Link to="/courses" onClick={() => setMobileMenuOpen(false)}>
+                  Courses
+                </Link>
+</li>
               <li>
                 <Link to="/testimonials" onClick={() => setMobileMenuOpen(false)}>
                   Testimonials
