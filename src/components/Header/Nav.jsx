@@ -4,14 +4,11 @@ import {
   FaTwitter,
   FaYoutube,
   FaInstagram,
-  FaUser,
 } from "react-icons/fa";
 import logo from "../../assets/images/navlogo.png";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import UserProfile from "../UserProfile";
 import { useLocation } from "react-router-dom";
-
 
 const Navbar = () => {
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -25,24 +22,13 @@ const Navbar = () => {
   const menuRef = useRef(null);
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
-  const [home ,setHome] = useState(true)
-
-
-
+  const [home, setHome] = useState(true);
 
   const location = useLocation();
   const isHomePage = location.pathname === "/";
-  useEffect(()=>{    
-
-      isHomePage ? (
-        setHome(true)
-      ) : (
-        setHome(false)
-      )
-
-},[isHomePage])
-console.log(home)
-
+  useEffect(() => {
+    isHomePage ? setHome(true) : setHome(false);
+  }, [isHomePage]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -59,18 +45,8 @@ console.log(home)
     };
   }, []);
 
-  // Close menu when clicking outside (for tablet/desktop)
   useEffect(() => {
-    const handleClickOutside = (event) => {
-      // if (
-      //   isMobileMenuOpen &&
-      //   menuRef.current &&
-      //   !menuRef.current.contains(event.target) &&
-      //   window.innerWidth > 768
-      // ) {
-      //   setMobileMenuOpen(false);
-      // }
-    };
+    const handleClickOutside = (event) => {};
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isMobileMenuOpen]);
@@ -87,41 +63,29 @@ console.log(home)
     setMobileMenuOpen(false);
   };
 
-  const handleAuthClick = () => {
-    if (isAuthenticated) {
-      // User is logged in, profile dropdown will handle logout
-      return;
-    } else {
-      navigate("/signin");
-    }
-    setMobileMenuOpen(false);
-  };
-
   return (
     <header
       className={`fixed top-0 left-0 w-full z-50 bg-transparent transition-colors duration-300 ${
         isOnLightSection ? "text-black" : "text-cyan-400"
       }`}
     >
-     <div className={`flex justify-between items-center px-6 py-4 shadow-md ${!home ? "bg-white/80 backdrop-blur-md" : "bg-transparent"} z-[100]`}>
-  <div
-    className="flex items-center  cursor-pointer"
-    onClick={handleLogoClick}
-  >
-    {/* Logo Section */}
-    <img src={logo} alt="MICR Logo" className="h-12 w-auto sm:h-16 md:h-45 transition-all duration-300 ease-in-out -my-15 ml-10" />
-
+      <div
+        className={`flex justify-between items-center px-6 py-4 shadow-md ${
+          !home ? "bg-white/80 backdrop-blur-md" : "bg-transparent"
+        } z-[100]`}
+      >
+        <div
+          className="flex items-center  cursor-pointer"
+          onClick={handleLogoClick}
+        >
+          <img
+            src={logo}
+            alt="MICR Logo"
+            className="h-12 w-auto sm:h-16 md:h-45 transition-all duration-300 ease-in-out -my-15 ml-10"
+          />
         </div>
 
         <div className="flex items-center space-x-4">
-          {isAuthenticated ? (
-            <UserProfile />
-          ) : (
-            <FaUser
-              className="text-xl cursor-pointer hover:text-blue-600"
-              onClick={handleAuthClick}
-            />
-          )}
           <button
             onClick={() => setMobileMenuOpen(!isMobileMenuOpen)}
             className="text-2xl font-bold focus:outline-none"
@@ -146,7 +110,6 @@ console.log(home)
                 : "w-[90vw] max-w-xs rounded-xl"
             } bg-white text-black shadow-lg p-6 transition-all duration-300 ease-in-out`}
           >
-            {/* Close button inside menu (for mobile too) */}
             {window.innerWidth <= 768 && (
               <div className="flex justify-end">
                 <button
@@ -245,13 +208,19 @@ console.log(home)
                 </ul>
               )}
 
-        <li> 
-                <Link to="/courses" onClick={() => setMobileMenuOpen(false)}>
+              <li>
+                <Link
+                  to="/CourseHome"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
                   Courses
                 </Link>
-</li>
+              </li>
               <li>
-                <Link to="/testimonials" onClick={() => setMobileMenuOpen(false)}>
+                <Link
+                  to="/testimonials"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
                   Testimonials
                 </Link>
               </li>
@@ -275,40 +244,41 @@ console.log(home)
                   Why MICR
                 </Link>
               </li>
-
-              {/* Authentication Links */}
-              {!isAuthenticated ? (
-                <li>
-                  <Link to="/signin" onClick={() => setMobileMenuOpen(false)}>
-                    Sign In
-                  </Link>
-                </li>
-              ) : (
-                <li>
-                  <Link to="/profile" onClick={() => setMobileMenuOpen(false)}>
-                    Profile
-                  </Link>
-                </li>
-              )}
             </ul>
 
             {/* Social Media Links */}
             <div className="mt-8 pt-6 border-t border-gray-200">
               <div className="flex justify-center space-x-4">
-              <a href="https://x.com/MicrExam" target="_blank" rel="noopener noreferrer">
-  <FaTwitter className="cursor-pointer hover:text-blue-400" />
-</a>
+                <a
+                  href="https://x.com/MicrExam"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaTwitter className="cursor-pointer hover:text-blue-400" />
+                </a>
 
-<a href="https://www.instagram.com/micr.exam/" target="_blank" rel="noopener noreferrer">
-  <FaInstagram className="cursor-pointer hover:text-pink-500" />
-</a>
+                <a
+                  href="https://www.instagram.com/micr.exam/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaInstagram className="cursor-pointer hover:text-pink-500" />
+                </a>
 
-<a href="https://www.youtube.com/@micrexam" target="_blank" rel="noopener noreferrer">
-  <FaYoutube className="cursor-pointer hover:text-red-500" />
-</a>
-<a href="https://www.linkedin.com/in/micrexam/" target="_blank" rel="noopener noreferrer">
-            <FaLinkedinIn className="cursor-pointer hover:text-blue-400"/>
-          </a>
+                <a
+                  href="https://www.youtube.com/@micrexam"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaYoutube className="cursor-pointer hover:text-red-500" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/micrexam/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaLinkedinIn className="cursor-pointer hover:text-blue-400" />
+                </a>
               </div>
             </div>
           </div>

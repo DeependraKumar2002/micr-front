@@ -91,7 +91,7 @@ const Carousel = () => {
         "Advancing Excellence in Radiology Through Rigorous Global-Standard Assessment.",
       buttons: [
         { label: "WHY MICR", variant: "primary", href: "/whymicr" },
-        { label: "JOIN NOW", variant: "light", href: "/signin" },
+        
       ],
     },
     {
@@ -99,7 +99,7 @@ const Carousel = () => {
       title: "Achieve Excellence in Radiology with MICR",
       subtitle: "A Globally Ambitious Academic Assessment by ICRI.",
       buttons: [
-        { label: "EVENTS", variant: "primary", href: "/events" },
+
         { label: "BLOGS", variant: "light", href: "/blog" },
       ],
     },
@@ -110,7 +110,7 @@ const Carousel = () => {
         "Build a strong foundation, develop clinical reasoning, and master advanced diagnostic skills through a globally benchmarked assessment framework.",
       buttons: [
         { label: "CONTACT", variant: "primary", href: "/contact" },
-        { label: "GET STARTED", variant: "light", href: "/signin" },
+     
       ],
     },
   ];

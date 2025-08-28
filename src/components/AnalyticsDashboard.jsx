@@ -7,9 +7,11 @@ import {
   FaClock, 
   FaCheckCircle, 
   FaTimesCircle, 
-  // FaTrendingUp,
   FaCalendarAlt,
-  FaBrain
+  FaBrain,
+  FaArrowUp,
+  FaArrowDown,
+  FaMinus
 } from 'react-icons/fa';
 
 const API = import.meta.env.VITE_BACKEND_URL;
@@ -134,7 +136,7 @@ const AnalyticsDashboard = () => {
           
           <div className="bg-white rounded-lg shadow-md p-6">
             <div className="flex items-center">
-              <FaTrendingUp className="text-3xl text-green-500 mr-4" />
+              <FaChartLine className="text-3xl text-green-500 mr-4" />
               <div>
                 <p className="text-sm text-gray-600">Best Score</p>
                 <p className="text-2xl font-bold text-green-600">{analytics.bestScore}%</p>
@@ -214,14 +216,42 @@ const AnalyticsDashboard = () => {
           <h2 className="text-xl font-semibold text-gray-900 mb-4">Improvement Trend</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="text-center">
-              <FaTrendingUp className="text-4xl text-green-500 mx-auto mb-2" />
+              <div className="flex items-center justify-center mb-2">
+                <FaChartLine className="text-4xl text-green-500 mr-2" />
+                {analytics.improvementTrend.overall > 0 ? (
+                  <FaArrowUp className="text-green-500" />
+                ) : analytics.improvementTrend.overall < 0 ? (
+                  <FaArrowDown className="text-red-500" />
+                ) : (
+                  <FaMinus className="text-gray-500" />
+                )}
+              </div>
               <p className="text-sm text-gray-600">Overall Trend</p>
-              <p className="text-lg font-semibold text-green-600">+{analytics.improvementTrend.overall}%</p>
+              <p className={`text-lg font-semibold ${
+                analytics.improvementTrend.overall > 0 ? 'text-green-600' : 
+                analytics.improvementTrend.overall < 0 ? 'text-red-600' : 'text-gray-600'
+              }`}>
+                {analytics.improvementTrend.overall > 0 ? '+' : ''}{analytics.improvementTrend.overall}%
+              </p>
             </div>
             <div className="text-center">
-              <FaCalendarAlt className="text-4xl text-blue-500 mx-auto mb-2" />
+              <div className="flex items-center justify-center mb-2">
+                <FaCalendarAlt className="text-4xl text-blue-500 mr-2" />
+                {analytics.improvementTrend.monthly > 0 ? (
+                  <FaArrowUp className="text-green-500" />
+                ) : analytics.improvementTrend.monthly < 0 ? (
+                  <FaArrowDown className="text-red-500" />
+                ) : (
+                  <FaMinus className="text-gray-500" />
+                )}
+              </div>
               <p className="text-sm text-gray-600">This Month</p>
-              <p className="text-lg font-semibold text-blue-600">+{analytics.improvementTrend.monthly}%</p>
+              <p className={`text-lg font-semibold ${
+                analytics.improvementTrend.monthly > 0 ? 'text-green-600' : 
+                analytics.improvementTrend.monthly < 0 ? 'text-red-600' : 'text-gray-600'
+              }`}>
+                {analytics.improvementTrend.monthly > 0 ? '+' : ''}{analytics.improvementTrend.monthly}%
+              </p>
             </div>
             <div className="text-center">
               <FaBrain className="text-4xl text-purple-500 mx-auto mb-2" />
@@ -264,24 +294,126 @@ const AnalyticsDashboard = () => {
           </div>
         </div>
 
+        {/* Performance Chart */}
+        <div className="mt-8 bg-white rounded-lg shadow-md p-6">
+          <h2 className="text-xl font-semibold text-gray-900 mb-4">Performance Overview</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <h3 className="font-semibold text-gray-900 mb-3">Score Distribution</h3>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Excellent (80%+)</span>
+                  <span className="text-sm font-medium text-green-600">
+                    {analytics.recentTests.filter(test => test.score >= 80).length} tests
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Good (60-79%)</span>
+                  <span className="text-sm font-medium text-yellow-600">
+                    {analytics.recentTests.filter(test => test.score >= 60 && test.score < 80).length} tests
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Needs Improvement (&lt;60%)</span>
+                  <span className="text-sm font-medium text-red-600">
+                    {analytics.recentTests.filter(test => test.score < 60).length} tests
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 className="font-semibold text-gray-900 mb-3">Study Time Analysis</h3>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Average Time per Test</span>
+                  <span className="text-sm font-medium text-blue-600">
+                    {analytics.totalTests > 0 ? formatTime(Math.floor(analytics.totalTime / analytics.totalTests)) : 'N/A'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Total Study Time</span>
+                  <span className="text-sm font-medium text-purple-600">
+                    {formatTime(analytics.totalTime)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Tests This Month</span>
+                  <span className="text-sm font-medium text-green-600">
+                    {analytics.recentTests.filter(test => {
+                      const testDate = new Date(test.date);
+                      const thirtyDaysAgo = new Date();
+                      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+                      return testDate >= thirtyDaysAgo;
+                    }).length}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Recommendations */}
         <div className="mt-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg shadow-md p-6 text-white">
-          <h2 className="text-xl font-semibold mb-4">Recommendations</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <h2 className="text-xl font-semibold mb-4">Smart Recommendations</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
-              <h3 className="font-semibold mb-2">Focus Areas</h3>
-              <ul className="space-y-1 text-sm">
+              <h3 className="font-semibold mb-3 flex items-center">
+                <FaCheckCircle className="mr-2" />
+                Focus Areas
+              </h3>
+              <ul className="space-y-2 text-sm">
                 {analytics.weaknesses.slice(0, 3).map((weakness, index) => (
-                  <li key={index}>• Practice more {weakness.topic} questions</li>
+                  <li key={index} className="flex items-start">
+                    <span className="mr-2">•</span>
+                    <span>Practice more {weakness.topic} questions (Target: 75%+)</span>
+                  </li>
                 ))}
+                {analytics.weaknesses.length === 0 && (
+                  <li className="flex items-start">
+                    <span className="mr-2">•</span>
+                    <span>Great job! Keep maintaining your current performance</span>
+                  </li>
+                )}
               </ul>
             </div>
             <div>
-              <h3 className="font-semibold mb-2">Next Steps</h3>
-              <ul className="space-y-1 text-sm">
-                <li>• Take more advanced tests</li>
-                <li>• Review incorrect answers</li>
-                <li>• Set weekly study goals</li>
+              <h3 className="font-semibold mb-3 flex items-center">
+                <FaTrophy className="mr-2" />
+                Next Steps
+              </h3>
+              <ul className="space-y-2 text-sm">
+                <li className="flex items-start">
+                  <span className="mr-2">•</span>
+                  <span>Take more advanced tests to challenge yourself</span>
+                </li>
+                <li className="flex items-start">
+                  <span className="mr-2">•</span>
+                  <span>Review incorrect answers to learn from mistakes</span>
+                </li>
+                <li className="flex items-start">
+                  <span className="mr-2">•</span>
+                  <span>Set weekly study goals to maintain consistency</span>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-3 flex items-center">
+                <FaBrain className="mr-2" />
+                Learning Tips
+              </h3>
+              <ul className="space-y-2 text-sm">
+                <li className="flex items-start">
+                  <span className="mr-2">•</span>
+                  <span>Take tests regularly to track progress</span>
+                </li>
+                <li className="flex items-start">
+                  <span className="mr-2">•</span>
+                  <span>Focus on time management during tests</span>
+                </li>
+                <li className="flex items-start">
+                  <span className="mr-2">•</span>
+                  <span>Review explanations for all questions</span>
+                </li>
               </ul>
             </div>
           </div>
