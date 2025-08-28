@@ -55,7 +55,7 @@ import getCreatorCourseData from './customHooks/getCreatorCourseData'
 import getAllReviews from './customHooks/getAllReviews'
 
 // Backend URL
-export const serverUrl = "http://localhost:8000"
+export const serverUrl = "https://micr-fnt-back.onrender.com"
 
 function App() {
   const { userData } = useSelector(state => state.user)
